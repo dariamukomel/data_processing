@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+}
+
+
+application {
+    mainClass = 'org.example.SpiderApp'
+}
+
+
+// Helpful defaults for reproducible builds
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
